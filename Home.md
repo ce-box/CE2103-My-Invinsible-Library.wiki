@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://www-cdn-2.winshuttle.com/wp-content/uploads/2017/01/data-validation-circle.png" width="100"/>
+<img src="https://res.cloudinary.com/estalvgs1999/image/upload/v1559695781/CE2103/MILIB_logo_jd6toi.png" height = 200/>
 </p>
 
 ***
