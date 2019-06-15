@@ -5,7 +5,7 @@ Un diagrama de componentes representa cómo un sistema de software es dividido e
 El siguiente diagrama representa como está implementado My Invinsible Library a nivel de paquetes y librerías:
 
 <p align="center">
-<img src="https://res.cloudinary.com/estalvgs1999/image/upload/v1560555618/CE2103/Diagrama_de_componentes_-_MILIB_ioruq4.png" width="600" height="600">
+<img src="https://res.cloudinary.com/estalvgs1999/image/upload/v1560557679/CE2103/Diagrama_de_componentes_-_MILIB_lonn3w.png" width="600" height="600">
 </p>
 
 ***
