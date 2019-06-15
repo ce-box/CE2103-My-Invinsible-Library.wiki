@@ -66,7 +66,6 @@ El algoritmo de Raid consta de  4 partes (insertar informacion, devolver informa
 ```
 </li>
   <li>Seguidamente metemos  los array en una funcion que lo que hace es que todos los array queden del mismo tamaño</li>
-<li><p align = "justify">
 
 ``` Java
     public  static byte[][] cualEsmasGrande(byte[]array1,byte[]array2,byte[]array3){
@@ -111,10 +110,9 @@ El algoritmo de Raid consta de  4 partes (insertar informacion, devolver informa
         return arraysOrdenados;
     }
 ```
-</li>
 
  <li>Una vez los array del mismo tamaño  se calcula la paridad mediante una funcion que crea una byte[] array y cada elemento del array  es el resultado de aplicar una XOR a los  elementos de los arrays de la imagenes, entonces el elemento 1 del array de paridad es el resultado de aplicar la xor mediante el elemento 1  de los bytes array de las partes de las imagenes </li>
-<li><p align = "justify">
+
 
 ``` Java
        public static byte [] XOR(byte array1[],byte array2[]){
@@ -127,7 +125,6 @@ El algoritmo de Raid consta de  4 partes (insertar informacion, devolver informa
         return array_3;
     }
 ```
-</li>
 
 
  <li>Una vez calculado  el byte array de  paridad  se convierte a  un string en base64 y  se crea un archivo que crea  un txt  que contenga este string </li>
@@ -147,7 +144,7 @@ El algoritmo de Raid consta de  4 partes (insertar informacion, devolver informa
  <li>Se busca todos las subimagenes que contengan el id</li> 
 
 <li>Seguidamente  tomamos todos las imagenes y las pegamos con la siguiente funcion</li>
-<li><p align = "justify">
+
 
 ``` Java
  
@@ -165,7 +162,7 @@ El algoritmo de Raid consta de  4 partes (insertar informacion, devolver informa
         File joinedFile = new File("/home/reds/Documentos/Tux.png");
         ImageIO.write(joined, "png", joinedFile);
 ```
-</li>
+
 
  <li>Una vez  teniendo ese archivo los transformamos en un array de bytes  y este array lo pasamos a un String base 64</li>
 
@@ -178,6 +175,7 @@ El algoritmo de Raid consta de  4 partes (insertar informacion, devolver informa
 </li>
 </ul>
 </p>
+
 ***
 <p align="center">
 <img src="https://res.cloudinary.com/estalvgs1999/image/upload/v1559695781/CE2103/MILIB_logo_jd6toi.png" height = 100/>
