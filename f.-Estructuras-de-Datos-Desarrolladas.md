@@ -7,8 +7,14 @@ Tanto para Java como para C++ se realiza una implementación de una **lista gen�
 </p>
 
 ### Nodo(Tree):
+Se implementó la estructura Node que contiene un carácter, un int con la frecuencia de aparición y dos nodos hijos. Este se utiliza para la implementación del algoritmo huffman.
 
 ### Heap Tree:
+Para implementar la **compresión** de la Metadata mediante el algoritmo de huffman, fue necesario implementar un árbol binario con los nodos explicados anteriormente. Este no se comporta como los árboles binarios en los que los hijos izquierdos son menores que los derechos, sino que busca comportarse como un árbol Heap (aunque, aclaramos que este no se implementó como tal) en el que el nodo padre es el que posee mayor peso. Para ver más de la implementación del árbol [click aquí](https://github.com/estalvgs1999/CE2103-My-Invinsible-Library/wiki/g.-Descripci%C3%B3n-de-Algoritmos-Desarrollados)!
+
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Max-Heap.svg/1200px-Max-Heap.svg.png" height=320 width=430>
+</p>
 
 ***
 <p align="center">
