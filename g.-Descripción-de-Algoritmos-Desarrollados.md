@@ -44,7 +44,140 @@ Luego se entra a un while que trabajará siempre y cuando la lista tenga un tama
 
 ***
 ### Algoritmo RAID
+<p align="justify">
+El algoritmo de Raid consta de  4 partes (insertar informacion, devolver informacion , eliminar informacion y recuperar informacion)explicaremos cada una de ellas a continuacion :
+<h4>Insertar </h4>
 
+<ul>
+  <li>Se recibe una imagen  en formato String base64 la cual se transforma en una imagen fisica   y se recorte de manera fisica en varias 3 partes </li>
+
+ <li>Una vez teniendo  la imagen principal en 3 partes  se traslada a un byte[] array cada image </li>
+<li><p align = "justify">
+
+``` Java
+        BufferedImage primeraParte = image.getSubimage(0, 0, (image.getWidth()/3),image.getHeight());
+        BufferedImage segundaParte = image.getSubimage(image.getWidth()/3, 0, image.getWidth()/3, image.getHeight());
+        BufferedImage terceraParte = image.getSubimage(image.getWidth()/3*2, 0, image.getWidth()/3, image.getHeight());
+
+        //Create a file to stream the out buffered image to
+        File croppedFile1 = new File("/home/reds/Descargas/primeraParte.png");
+        File croppedFile2 = new File("/home/reds/Descargas/segundaParte.png");
+        File croppedFile3 = new File("/home/reds/Descargas/terceraParte.png");
+```
+</li>
+  <li>Seguidamente metemos  los array en una funcion que lo que hace es que todos los array queden del mismo tamaño</li>
+<li><p align = "justify">
+
+``` Java
+    public  static byte[][] cualEsmasGrande(byte[]array1,byte[]array2,byte[]array3){
+        byte[][]arraysOrdenados=new byte[3][];
+        int size1=array1.length;
+        int size2=array2.length;
+        int size3=array3.length;
+
+        if(size1>=size2&&size1>=size3){
+            arraysOrdenados[0]=array1;
+            if(size2>size3){
+                arraysOrdenados[1]=array2;
+                arraysOrdenados[2]=array3;
+            }
+            else{
+                arraysOrdenados[2]=array2;
+                arraysOrdenados[1]=array3;
+            }
+        }
+        if(size2>=size1&&size2>=size3){
+            arraysOrdenados[0]=array2;
+            if(size1>size3){
+                arraysOrdenados[1]=array1;
+                arraysOrdenados[2]=array3;
+            }
+            else{
+                arraysOrdenados[2]=array1;
+                arraysOrdenados[1]=array3;
+            }
+        }
+        if(size3>=size1&&size3>=size2){
+            arraysOrdenados[0]=array3;
+            if(size1>size2){
+                arraysOrdenados[1]=array1;
+                arraysOrdenados[2]=array2;
+            }
+            else{
+                arraysOrdenados[2]=array1;
+                arraysOrdenados[1]=array2;
+            }
+        }
+        return arraysOrdenados;
+    }
+```
+</li>
+
+ <li>Una vez los array del mismo tamaño  se calcula la paridad mediante una funcion que crea una byte[] array y cada elemento del array  es el resultado de aplicar una XOR a los  elementos de los arrays de la imagenes, entonces el elemento 1 del array de paridad es el resultado de aplicar la xor mediante el elemento 1  de los bytes array de las partes de las imagenes </li>
+<li><p align = "justify">
+
+``` Java
+       public static byte [] XOR(byte array1[],byte array2[]){
+        byte[] array2Lleno=rellenar(array1,array2);
+        byte[] array_3 = new byte[array1.length];
+        for(int i = 0; i < array1.length; i++)
+        {
+            array_3[i]= (byte) (array1[i] ^ array2Lleno[i]);
+        }
+        return array_3;
+    }
+```
+</li>
+
+
+ <li>Una vez calculado  el byte array de  paridad  se convierte a  un string en base64 y  se crea un archivo que crea  un txt  que contenga este string </li>
+
+ <li>Con los tres archivos de  imagen dividida  y el archivo de texto que contiene el string de paridad se guarda de manera distribuida en los discos</li>
+
+ <li>  La funcion que inserta los archivos de manera  distribuida   queda lista para que la proxima vez que se inserte otra imagen sea dstribiuida de manera diferente en loss discos asi la paridad no quede todo en un mismo disco</li>
+
+
+</ul>
+
+<h4>Devolver informacion </h4>
+
+<ul>
+<li>Se recibe una id  en formato String el cual es le nombre de la imagen a recuperar </li>
+
+ <li>Se busca todos las subimagenes que contengan el id</li> 
+
+<li>Seguidamente  tomamos todos las imagenes y las pegamos con la siguiente funcion</li>
+<li><p align = "justify">
+
+``` Java
+ 
+        BufferedImage image1 = ImageIO.read(new File(croppedFile1.getAbsolutePath()));
+        BufferedImage image2 = ImageIO.read(new File(croppedFile2.getAbsolutePath()));
+        BufferedImage image3 = ImageIO.read(new File(croppedFile3.getAbsolutePath()));
+        BufferedImage joined = new BufferedImage(image1.getWidth()*3,image.getHeight(), image1.getType());
+
+
+        Graphics2D graph = joined.createGraphics();
+        graph.drawImage(image1, 0, 0,null);
+        graph.drawImage(image2, joined.getWidth()/3, 0,null);
+        graph.drawImage(image3, joined.getWidth()/3*2, 0,null);
+
+        File joinedFile = new File("/home/reds/Documentos/Tux.png");
+        ImageIO.write(joined, "png", joinedFile);
+```
+</li>
+
+ <li>Una vez  teniendo ese archivo los transformamos en un array de bytes  y este array lo pasamos a un String base 64</li>
+
+ <li>Como ultimo  devolvemos este String Base 64 </li>
+
+</ul>
+<h4>Recuperacion  </h4>
+<ul>
+<li>Para recuperacion utlizamos el mismo concepto de calcular paridad
+</li>
+</ul>
+</p>
 ***
 <p align="center">
 <img src="https://res.cloudinary.com/estalvgs1999/image/upload/v1559695781/CE2103/MILIB_logo_jd6toi.png" height = 100/>
